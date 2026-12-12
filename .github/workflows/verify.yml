@@ -1,0 +1,31 @@
+name: Finite certificate reproduction
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release file hashes
+        run: sha256sum -c SHA256SUMS.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Reproduce finite certificates
+        run: python experiments/run_checks.py
+      - name: Upload fresh computation logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: finite-certificates-${{ github.run_id }}-${{ github.run_attempt }}
+          path: verification-output/
+          if-no-files-found: warn

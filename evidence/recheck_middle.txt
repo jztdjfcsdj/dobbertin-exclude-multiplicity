@@ -1,0 +1,13 @@
+minorant exact root count 0 177/100 0
+minorant exact root count 177/100 2 0
+large q exact rational upper 461827563501428831578561/466933209365773025280000 approx 0.9890655756285164
+C/N rational lower 1428917/419430400
+5 poly 41 generator 2 upper ceil/1e6 937866
+6 poly 97 generator 2 upper ceil/1e6 964331
+7 poly 193 generator 2 upper ceil/1e6 975141
+8 poly 369 generator 2 upper ceil/1e6 957450
+9 poly 545 generator 2 upper ceil/1e6 957506
+10 poly 1153 generator 2 upper ceil/1e6 964499
+11 poly 2561 generator 2 upper ceil/1e6 961997
+12 poly 6465 generator 2 upper ceil/1e6 960129
+ALL INDEPENDENT CHECKS PASSED

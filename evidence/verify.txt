@@ -1,0 +1,10 @@
+minorant coefficient minimum 681000000000000000000000000000000000000
+weight 999998
+5 upper bound rounded up in millionths 937866
+6 upper bound rounded up in millionths 964331
+7 upper bound rounded up in millionths 975141
+8 upper bound rounded up in millionths 957450
+9 upper bound rounded up in millionths 957506
+10 upper bound rounded up in millionths 964499
+11 upper bound rounded up in millionths 961997
+12 upper bound rounded up in millionths 960129

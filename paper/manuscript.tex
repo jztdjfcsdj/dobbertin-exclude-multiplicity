@@ -1,0 +1,244 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A uniform linear lower bound for the exclude multiplicities of Dobbertin APN functions},pdfauthor={APN Research Project},bookmarks=false}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Kl}{Kl}
+\DeclareMathOperator{\mult}{mult}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\G}{\mathcal G}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\one}{\mathbf 1}
+\title[Exclude multiplicities of Dobbertin APN functions]{A uniform linear lower bound for the exclude multiplicities of Dobbertin APN functions}
+\author{APN Research Project}
+\date{12 December 2026 --- Version 1.0; AI-assisted research artifact}
+\keywords{APN functions, Dobbertin exponent, exclude multiplicity, Sidon sets, Kloosterman sums, Hamming distance}
+\subjclass[2020]{94D10, 11B13, 11T23}
+\begin{document}
+\begin{abstract}
+Let $q=2^m$ with $m\ge1$, $N=q^5$, and let $F(x)=x^{q^4+q^3+q^2+q-1}$ on $\F_N$. We give a proof, using published character-sum results, a recent Walsh-spectrum preprint and finite exact computational certificates, that every point outside the graph of $F$ has exclude multiplicity greater than $N/60000$. For points with nonzero first coordinate the stronger bound $N/6000$ holds. The uniform bound is invariant under invertible affine transformations of the graph, and gives a Hamming-distance lower bound of $\lfloor N/60000\rfloor+2$ from every distinct APN function. The result addresses the Dobbertin case of Open Problem 8.1 of Mihaila and Thornburgh. The proof uses a one-row Walsh correlation, a trace--norm parametrization with controlled fibres, and symmetric-power Kloosterman moments; the zero first coordinate is treated separately by cubic-character sums. The finite certificates are supplied as executable code. The general proof has not been formally verified or independently peer reviewed.
+\end{abstract}
+\maketitle
+
+\section{Statement and background}
+A map $F:L\to L$ on a binary finite field is almost perfect nonlinear (APN) if for every $a\ne0$ and every $b$, the equation $F(x+a)+F(x)=b$ has at most two solutions. Its graph $\G_F$ is a Sidon set: distinct unordered pairs of distinct graph points have distinct sums. For $(a,b)\notin\G_F$, define $e(a,b)$ as the number of unordered triples of distinct graph points summing to $(a,b)$, and let $C(a,b)$ count ordered triples $(x,y,z)\in L^3$ with
+\[
+ x+y+z=a,\qquad F(x)+F(y)+F(z)=b.
+\]
+Any repeated input would force $b=F(a)$, so $C(a,b)=6e(a,b)$ at every graph-external point. Exclude multiplicity and its relationship to APN distance were developed in \cite{distance,mihaila}. The latter paper asks for lower bounds in the Dobbertin case or more generally for APN power functions (Open Problem 8.1).
+
+Throughout, put $q=2^m$, $K=\F_q$, $L=\F_{q^5}$, $N=q^5$, and
+\[
+ d=q^4+q^3+q^2+q-1,\qquad F(x)=x^d.
+\]
+Write $T$ and $H$ for the trace and norm from $L$ to $K$. Thus $F(x)=H(x)/x^2$ for $x\ne0$. We use Dobbertin's theorem that $F$ is APN \cite{dobbertin}.
+
+\begin{theorem}\label{main}
+For every $m\ge1$ and every $(a,b)\notin\G_F$,
+\[
+ C(a,b)>\frac{N}{10000},\qquad e(a,b)>\frac{N}{60000}.
+\]
+If $a\ne0$, then $C(a,b)>N/1000$ and $e(a,b)>N/6000$.
+\end{theorem}
+\begin{corollary}\label{cor}
+For every APN map $F'$ CCZ-equivalent to $F$ (i.e., its graph is an invertible affine image of $\G_F$), and every distinct APN map $G:L\to L$,
+\[
+ d_H(F',G)\ge \left\lfloor\frac{N}{60000}\right\rfloor+2.
+\]
+In particular every such graph is inclusion-maximal among Sidon sets.
+\end{corollary}
+\begin{proof}[Proof of Corollary \ref{cor}, assuming Theorem \ref{main}]
+An invertible affine map preserves triples and their target sums because the characteristic is two and the number of summands is odd. Thus the minimum exclude multiplicity is invariant. A positive multiplicity at each external point precludes adjoining any such point to a Sidon set. For the distance assertion, take an input $a$ with $G(a)\ne F'(a)$. Every triple from $\G_{F'}$ summing to $(a,G(a))$ avoids input $a$. Two distinct such unordered triples are disjoint, since sharing one point would give equal sums of distinct pairs, contrary to the Sidon property. Each triple must contain a changed input because $\G_G$ is Sidon and contains $(a,G(a))$. Consequently the distance is at least $1+e(a,G(a))$, which gives the claimed integer lower bound (cf. \cite[Lemma 3.1]{mihaila}). The stronger estimate for nonzero first coordinate is asserted only in the original coordinates.
+\end{proof}
+
+\section{Walsh correlation for a nonzero first coordinate}
+Let $\psi(x)=(-1)^{\Tr_{L/\F_2}(x)}$ and put
+\[
+ W(u)=\sum_{x\in L}\psi(uF(x)+x),\qquad
+ A(u)=\sum_{x\in L}\psi(uF(x)).
+\]
+Here $W(0)=0$, $A(0)=N$. The integer $g=\gcd(d,N-1)$ is $1$ for odd $m$ and $3$ for even $m$: the identity $(q-1)d=N-1-2(q-1)$ and the oddness of $N-1$ give $g=\gcd(d,q-1)=\gcd(3,q-1)$. Thus $A(u)=0$ for $u\ne0$ if $g=1$. If $g=3$, the two nontrivial cubic multiplicative characters express $A(u)$ as a sum of two Gauss sums, each of modulus $\sqrt N$. In all cases $\abs{A(u)}\le2\sqrt N$ for $u\ne0$.
+
+Power homogeneity permits $a\ne0$ to be normalized to $1$ by scaling the inputs by $a^{-1}$ and the outputs by $a^{-d}$. It suffices to consider $C(1,b)$ for $b\ne1$. By character orthogonality in the two defining equations for $C$, the zero input frequency contributes $N^3+\sum_{u\ne0} A(u)^3\psi(bu)$. For a nonzero input frequency $v$, the Walsh coefficient at $(u,v)$ is $W(u/v^d)$. Set $u=zv^d$; then summation over $v\ne0$ yields $W(bz)-1$. Dividing by $N^2$ gives
+\begin{equation}\label{count}
+ C(1,b)=N+N^{-2}\left(\sum_{z\in L} W(z)^3(W(bz)-1)
+ +\sum_{u\ne0} A(u)^3\psi(bu)\right).
+\end{equation}
+All expectations below are over uniform $z\in L$. Set $X=W(z)/\sqrt N$ and $Y=W(bz)/\sqrt N$. Orthogonality applied to $W(z)W(bz)$ gives $N$ times the sum of $\psi(x+y)$ on $F(x)=bF(y)$. For $b\ne0,1$, this equation is a union of the origin and the punctured lines $x=cy$, $c^d=b$, each contributing $-1$ (since $c\ne1$). There are at most three such lines. For $b=0$ the line $x=0$ gives the same conclusion. For $b=1$, the diagonal contributes $N$ and each other punctured line contributes $-1$. This proves
+\[
+ \E X^2\le1,\qquad \E Y^2\le1,\qquad \E XY\ge-2/N.
+\]
+For the second inequality, $Y$ has the distribution of $X$ if $b\ne0$, and is zero otherwise. The number of ordered zero-sum graph quadruples is $3N^2-2N$: they consist precisely of paired points, by the Sidon property. The analogous fourth-moment character calculation gives
+\[
+ (N-1)\sum_z W(z)^4+\sum_u A(u)^4=N^2(3N^2-2N),
+\]
+so subtraction of $A(0)^4=N^4$ implies $\E X^4\le2$. The same argument for triples summing to the origin counts $3N-2$ triples (the three sets with a repeated pair). It yields
+\[
+ \sum_z W(z)^3=2N^2-\frac{1}{N-1}\sum_{u\ne0}A(u)^3.
+\]
+Substitution in \eqref{count}, and extraction of $2\E XY$, now shows
+\begin{equation}\label{corr}
+ \frac{C(1,b)}{N}\ge 1+\E[(X^3-2X)Y]-\frac6N-\frac8{\sqrt N}.
+\end{equation}
+Indeed, the remaining $A$ terms have modulus bounded by $N^{-3}(N-1)\,(1+1/(N-1))\,8N^{3/2}$.
+
+\section{Truncation and the trace--norm fibres}
+We invoke K\"olsch's Walsh-spectrum formula \cite[Theorems 2.3--2.4]{kolsch}. With the normalization above, $\abs{X(1)}=(q+1)/\sqrt q$, and $\abs{X(z)}\le2$ for $z\ne1$. More precisely, when $T(z)\ne0$ and $z\ne1$,
+\begin{equation}\label{parameter}
+ X(z)^2=\frac{\Kl(k)^2}{q},\quad
+ k=\frac{H\big(T(z)^2+H(z)/z\big)}{T(z)^{12}},\quad
+ \Kl(k)=\sum_{x\in K^*}(-1)^{\Tr_{K/\F_2}(x+k/x)}.
+\end{equation}
+Here $k\ne0$. For $T(z)=0$, $X(z)^2\in\{0,2\}$ if $m$ is odd and $X(z)^2\in\{0,1,4\}$ otherwise, including $z=0$.
+
+Define for $0\le t\le4$
+\[
+ D(t)=t(t-2)^2-\max(0,\sqrt t(t-2)-2)^2.
+\]
+For $0\le s\le2$, $D(s^2)=\max_{|y|\le2}\{-2(s^3-2s)y-y^2\}$. To see this, complete the square; the negative branch of $s^3-2s$ has modulus at most $\sqrt{32/27}<2$. In particular $0\le D\le12$. Set $D_*=N^{-1}\sum_{z\ne1}D(X(z)^2)$. For $z\notin\{1\}$ and $bz\ne1$, the preceding maximization implies $(X^3-2X)Y\ge-(D(X^2)+Y^2)/2$. The two exceptional positions, if present, are distinct because $b\ne1$. For $q\ge32$, the exceptional amplitude is at most $1.1\sqrt q$. At $z=1$ the correlation loss is at most $2(1.1\sqrt q)^3$; at $bz=1$ it is at most $4.4\sqrt q$. Their sum is less than $5q^{3/2}$. Thus \eqref{corr} implies
+\begin{equation}\label{trunc}
+ \frac{C(1,b)}N\ge\frac{1-D_*}{2}-\frac6N-\frac8{\sqrt N}-\frac{5q^{3/2}}N.
+\end{equation}
+If $D_*<0.99$, the right-hand side is greater than $1/1000$ for $q\ge32$: using $\sqrt{32}>5$, the lower estimate at $q=32$ is $1428917/419430400>1/1000$, and the error terms decrease with $q$.
+
+\begin{lemma}\label{fibres}
+For each $k\in K^*$ the number $M_k$ of parameters $z\ne1$, $T(z)\ne0$ giving $k$ in \eqref{parameter} satisfies
+\[
+ \abs{M_k-q^4}\le q^{5/2}+1.
+\]
+\end{lemma}
+\begin{proof}
+Make the substitutions $u=zT(z)^2/H(z)$ and $v=(u+1)/T(u)$. The first map is a bijection of the nonzero-trace set: it preserves each $K$-line and acts on its scalar parameter by a nonzero multiple of the inverse square. The second map is a bijection onto $\{v:T(v)\ne1\}$, with inverse $u=1+v/(1+T(v))$. We have $T(u)=T(z)^3/H(z)$ and
+\[
+ k=H(u+1)/T(u)^4=H(v)/(1+T(v)).
+\]
+The exceptional point $z=1$ corresponds to $v=0$. Hence we count $v\ne0$ with $T(v)\ne1$ by multiplicative-character orthogonality. The trivial character contributes $(q^5-q^4-1)/(q-1)=q^4-1/(q-1)$. For any nontrivial character $\chi$ on $K^*$, extend it by zero at zero. Write $G_K(\chi)=\sum_{s\in K^*}\chi(s)\psi_K(s)$ and analogously for $L$, with $\psi_K=\psi|_K$ (the extension degree is five). Expanding the second character in additive characters gives
+\[
+ \sum_{v\in L}\chi(H(v))\overline\chi(1+T(v))
+ =\frac{G_L(\chi\circ H)G_K(\overline\chi^{\,4})}{G_K(\chi)}.
+\]
+Indeed $\overline\chi(y)=G_K(\chi)^{-1}\sum_{s\ne0}\chi(s)\psi_K(sy)$, and the substitution $v\mapsto sv$ contributes $\chi(s)^{-5}$. The three characters in the quotient are nontrivial since the norm is surjective and $q-1$ is odd. The quotient has modulus $q^{5/2}$ by the Gauss sum magnitude formula. Averaging the nontrivial contributions proves the claim.
+\end{proof}
+
+\section{Bounding the average of the truncation function}
+\subsection{Large parameters}
+Write $s_k=\abs{\Kl(k)}/\sqrt q$ for $k\in K^*$, so $0\le s_k\le2$ by Weil's bound. Let $V_j(s)=U_{2j}(s/2)$, where $U_r$ denotes the Chebyshev polynomial of the second kind. Then $V_0=1$, $V_1=s^2-1$ and $V_{j+1}=(s^2-2)V_j-V_{j-1}$.
+
+We use the following explicit polynomial minorant on $[0,2]$:
+\begin{equation}\label{minorant}
+ \max(0,s^3-2s-2)^2\ge10^{-6}\sum_{j=0}^6 c_jV_j(s),
+\end{equation}
+where
+\[
+ (c_0,\dots,c_6)=(24000,83593,128880,140681,115422,68241,23532).
+\]
+For completeness, the certificate works entirely with integers. Let $P(s)=\sum c_jV_j(s)$ and $Q(s)=10^6(s^3-2s-2)^2-P(s)$. On $[0,177/100]$ it suffices that $-P\ge0$, and on $[177/100,2]$ the cubic is positive and increasing, so it suffices that $Q\ge0$. For $0\le i<2000$, put $R_i=-P$ if $i<1770$, and $R_i=Q$ otherwise. In the polynomial
+\[
+ 1000^{12}(1+x)^{12}R_i\left(\frac{i+(i+1)x}{1000(1+x)}\right)
+\]
+all coefficients are nonnegative, as checked by exact binomial expansion in \texttt{verify.py}. This proves the inequality on each interval $[i/1000,(i+1)/1000]$ by $x\ge0$ and continuity. The supplied independent certificate also checks positivity via exact root counts on the two larger intervals.
+
+The arithmetic input for the average is the following symmetric-power moment estimate, for $1\le j\le6$:
+\begin{equation}\label{moments}
+ \left|\sum_{k\in K^*}V_j(s_k)\right|\le
+ \left\lfloor\frac{j+1}{2}\right\rfloor\sqrt q,
+\end{equation}
+with $\sqrt q$ replaceable by $1$ for $j=1,2,3$. We explain its normalization. For the rank-two Kloosterman sheaf in characteristic two the local eigenvalues have sum $-\Kl(k)$ and product $q$, so the trace of the $2j$th symmetric power divided by $q^j$ is $V_j(s_k)$. Its positive symmetric powers have no geometric invariants (geometric monodromy $\mathrm{SL}_2$), and compactly supported cohomology contributes only in degree one (see \cite[\S 3.2]{fsy}). Equivalently, by the generating-series convention of \cite[\S 1.1]{fsy}, the sum of normalized traces over $K^*$ is the negative sum of the $m$th powers of reciprocal roots of $Z_{2j}(2;t)$, divided by $q^j$. In characteristic two the degree of this polynomial is $\lfloor(j+1)/2\rfloor$ by \cite[\S 5.1.1, Eq. (5.4)]{fsy}. The reciprocal roots have weight at most $2j+1$ by the weight bound on compactly supported first cohomology of the pure weight-$2j$ sheaf (see \cite{deligne}). For $2j=2,4,6$ the polynomials in Eq. (5.4) are respectively $1-t$, $1-t$, $(1-t)(1+8t)$; hence the improved bound. These facts prove \eqref{moments} without assuming independence of the Kloosterman values.
+
+Using $s^2(s^2-2)^2=V_0+V_1+V_2+V_3$ and $\sum_{j=1}^6c_j\lfloor(j+1)/2\rfloor=999998$, subtract \eqref{minorant} from this identity. The estimates \eqref{moments} give
+\[
+ \frac1q\sum_{k\in K^*}D(s_k^2)\le 0.976+\frac4q+\frac1{\sqrt q}.
+\]
+By Lemma \ref{fibres} and $0\le D\le12$ (there are $q^4$ trace-zero parameters),
+\begin{equation}\label{large}
+ D_*\le (1+q^{-3/2}+q^{-4})\left(0.976+4/q+1/\sqrt q\right)+12/q<0.99
+\end{equation}
+for $q\ge8192$. The expression decreases with $q$; at $8192$ it is bounded above by the rational expression obtained by replacing $\sqrt{8192}$ with $90$, which is less than $0.99$. This proves the needed bound for $m\ge13$.
+
+\subsection{Intermediate parameters $5\le m\le12$}
+Set $c=1$ for even $m$ and $c=0$ otherwise, $P_0(t)=(2t^2+t)/3$ and $B(t)=D(t)-cP_0(t)$. By the trace-zero spectrum, $B(X^2)$ vanishes at every trace-zero parameter. Since $\E X^2\le1$ and $\E X^4\le2$, $\E P_0(X^2)\le5/3$; omitting the exceptional position only decreases this positive average. Lemma \ref{fibres} therefore implies
+\begin{equation}\label{middle}
+ D_*\le\frac{5c}{3}+\frac1q\sum_{k\in K^*}
+ \left(B(s_k^2)+\left(\frac1{q\lfloor\sqrt q\rfloor}+\frac1{q^4}\right)\abs{B(s_k^2)}\right).
+\end{equation}
+The certificate \texttt{verify.py} uses a polynomial basis over $\F_2$ and checks a multiplicative inverse for every nonzero element. The Kloosterman multiset is obtained from the binary Walsh transform of $x\mapsto(-1)^{\ell(1/x)}$ for a fixed nonzero linear form $\ell$, assigning zero at $x=0$ and omitting the zero frequency. This produces the desired multiset since $\ell(x)$ is an absolute trace paired with a fixed nonzero scalar; as the Walsh frequency varies over all nonzero linear forms, the Kloosterman parameter runs once over $K^*$. For $w=t(t-2)^2$, $D(t)=w$ except when $t>2$ and $w>4$, in which case $D(t)=4\sqrt w-4$. The square root is rounded upward with rational integer-square-root arithmetic. The map $b\mapsto b+\epsilon\abs b$ is increasing for the $\epsilon<1$ in \eqref{middle}; thus the computed expression is an upper bound. The following table gives ceilings in units of $10^{-6}$.
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$m$ &5&6&7&8&9&10&11&12\\
+\midrule
+upper bound $\times10^6$&937866&964331&975141&957450&957506&964499&961997&960129\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each is less than $990000$. The independent script \texttt{recheck\_middle.py} uses reciprocal field polynomials, absolute traces and direct cyclic sums, reproducing the same rational ceilings. This finishes the proof for nonzero first coordinate and $m\ge5$.
+
+\subsection{Small parameters $1\le m\le4$}
+For $m=1,2$, direct enumeration of $(x,y)$ with $z=1+x+y$ gives $\min_{b\ne1} C(1,b)=18,954$, respectively. For $m=3,4$ the rearrangement inequality supplies a rigorous lower bound without enumeration of $N^2$ pairs. Let $M$ denote the dot product of the increasing rearrangements of the two lists $\abs{W(z)^3-2NW(z)}$ and $\abs{W(z)}$. If $b\ne0$, multiplication by $b$ permutes the second list, and if $b=0$, the correlation vanishes. Using $\sum_z W(z)W(bz)\ge-2N$ in \eqref{count}, we obtain
+\[
+ \frac{C(1,b)}N\ge1-\frac{M+\sum_z W(z)^3+\sum_{u\ne0}\abs{A(u)}^3+4N^2}{N^3}.
+\]
+The script \texttt{small.py} constructs the field by checking the full period of a generator, obtains $W$ and $A$ by a Walsh transform on all linear functionals, and evaluates this rational expression. Using a nonzero input character other than the absolute trace merely permutes the $W$ frequencies by power homogeneity. The resulting bounds for $m=3,4$ are $18827/524288$ and $6826773/268435456$, respectively. All four cases give $C(1,b)>N/1000$.
+
+\section{The zero first coordinate}
+Here $b\ne0$. All solutions have $x,y,z\ne0$ and distinct inputs. Write $(x,y,z)=(x,tx,(1+t)x)$ for $x\ne0$, $t\ne0,1$, and define $J(t)=1+F(t)+F(t+1)$. Then $J(t)=0$ only at $t=0,1$ by APN, and $F(x)J(t)=b$. For odd $m$, $F$ is a permutation and $C(0,b)=N-2$. For even $m$, each qualifying $t$ contributes three values of $x$, according as $J(t)$ and $b$ lie in the same cubic coset. The nonzero values of $J$ number $N/2-1$, each occurring twice by APN. Squaring interchanges the two noncube cosets and permutes the $J$-values. There are at most $(N-1)/3$ distinct cube values, so either noncube coset yields at least
+\[
+ 3\left(N/2-1-(N-1)/3\right)=N/2-2
+\]
+ordered solutions. It remains to handle the cube coset when $m$ is even.
+
+\subsection{Cubic character estimate for $q\ge1024$}
+Partition $L\setminus K$ into punctured $K$-lines, represented by $x\notin K$. Put $x_i=x^{q^i}$ for $0\le i\le4$ and write
+\begin{align*}
+ B_x(\lambda)&=\prod_{i=0}^4(1+\lambda x_i),\\
+ P_j(\lambda)&=(1+\lambda^3H(x)/x_j^2)(1+\lambda x_j)
+            +\prod_{i\ne j}(1+\lambda x_i).
+\end{align*}
+The polynomial $P_j$ has zero constant coefficient and degree at most three (its degree-four terms cancel). From $F(y)=H(y)/y^2$ we obtain
+\[
+ H(J(\lambda x))=\frac{\prod_jP_j(\lambda)}{B_x(\lambda)}.
+\]
+For example, the $j$th conjugate of $J(\lambda x)$ is $1+\lambda^3H(x)/x_j^2+B_x(\lambda)/(1+\lambda x_j)^2$; multiplication by $1+\lambda x_j$ gives $P_j$. Since $[L:K]=5$, all $x_i$ are distinct. For a nontrivial cubic character of $K^*$, the value of the last quotient equals that on the polynomial $R_x=(\prod_jP_j)B_x^2$. The norm induces a cubic character on $L^*$ with kernel the cubes, so this detects the desired coset.
+
+Suppose $H(x)\ne x^3x_j^2$ for $1\le j\le4$. At $\lambda=1/x$ the factor $P_0$ is nonzero by distinctness of the conjugates; for $j\ne0$, $P_j$ is nonzero by the assumed inequalities. Therefore $R_x$ has multiplicity exactly two at this root, so is not a constant times a cube over an algebraic closure. The polynomial belongs to $K[\lambda]$, by invariance under Frobenius. It has at most $1+10+5=16$ distinct roots because each $P_j$ has a root at zero and at most two additional roots. The multiplicative-character Weil bound (distinct-root form, \cite[Theorem 5.41]{ln}) is at most $15\sqrt q$ for either nontrivial cubic character. At $\lambda=0$ the character is zero, and for $\lambda\in K^*$ neither $B_x$ nor $J(\lambda x)$ vanishes. Character orthogonality therefore gives at least $(q-1-30\sqrt q)/3$ qualifying parameters on this line.
+
+For each $1\le j\le4$, the excluded nonzero $x$ satisfy $x^{1+q+q^2+q^3+q^4}=x^{3+2q^j}$; this is a nonzero polynomial equation of degree at most $3q^4$. The excluded conditions are invariant under $K^*$ scaling, hence at least $(N-q-12q^4)/(q-1)$ punctured lines remain. Including the three choices of $x$ in the representation count gives
+\begin{equation}\label{origin}
+ C(0,b)\ge(N-q-12q^4)\left(1-\frac{30\sqrt q}{q-1}\right)>N/10000.
+\end{equation}
+For the final inequality, the two positive factors after division by $N$ are increasing for $q\ge1024$ and can be bounded at $q=1024$ by $0.98$ and $0.06$ from below.
+
+\subsection{Finite cube-coset checks}
+For $m=2,4$, \texttt{small.py} evaluates $J(t)$ for every $t\ne0,1$. The cube-coset ordered counts are $1086$ and $1046526$. For $m=6,8$ it suffices to certify a disjoint subset of qualifying $t$. The construction is as follows. Set $h=5m/2$, $Q=2^h$, choose $\F_Q$ with a verified generator $\alpha$, and use the quadratic extension with $w^2+w+\delta=0$, where $\delta$ is checked not to be in the image of $a\mapsto a^2+a$. Enumerate $t=A+Bw$ with $A$ arbitrary in $\F_Q$ and $B=\alpha^j$ for selected exponents $j$. The identity $F(t)=B^dF(A/B+w)$ makes table evaluation possible. The cubic test is exponentiation to $(N-1)/3$ for $m=6$, and for $m=8$ it uses the norm to $\F_Q$ (where $3\mid Q-1$) followed by the cubic test there. Both test exactly for nonzero cubes. Squaring preserves the cubic condition and sends the coefficient $B$ to $B^2$ since $w^2=w+\delta$. On each set with fixed nonzero $B$, the transformed $A$ runs bijectively over $\F_Q$. The code checks that selected $B$ have length-$h$ squaring orbits and that these orbits are disjoint. Thus each counted element gives $h$ distinct qualifying parameters overall, and each parameter gives three ordered solutions. The explicit counts from \texttt{origin.py} are:
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$& selected $j$ & qualifying representatives & lower bound for $C$\\
+\midrule
+6 & $1$ & $10644$ & $478980$\\
+8 & $1,3,5,7,9,11$ & $2099816$ & $125988960$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both bounds are greater than $N/10000$. Together with the odd-$m$ and noncube cases this exhausts the zero-coordinate cases. The proof of Theorem \ref{main} is complete.
+
+\section{Verification, scope and research status}
+The companion repository supplies \texttt{verify.py}, \texttt{small.py} and \texttt{origin.py}, together with a runner that checks their numerical claims and the rational endpoints of the analytic estimates. These three programs provide the finite certificates used in the proof; their assertions must be enabled. The supplementary \texttt{recheck\_middle.py} independently evaluates the polynomial and intermediate-field certificates. The Python and package versions and reproduction output are documented in the repository. Arithmetic in the finite certificates uses integers or exact rationals, including directed rounding of square roots; the quadratic-extension code uses bounded integer array indices. Finite computations establish only the finite subclaims, not the general theorem. The analytic part relies in particular on the Dobbertin APN theorem, K\"olsch's November 2026 preprint and characteristic-two symmetric-power moment results, which are cited rather than reproved here. The manuscript has not been checked by a proof assistant or a human referee.
+
+The result is specifically a bound for the Dobbertin family and its CCZ class. It does not prove the general APN single-point modification conjecture or the general power-function alternative of Open Problem 8.1. We do not claim an optimal constant or historical priority. The mathematical discovery, proof, computational certificates, AI-based reviews and manuscript preparation were predominantly performed by AI systems; the human project maintainer directed research, coordinated validation and manages the research artifacts. No institutional affiliation or expert endorsement is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{distance} L. Budaghyan, C. Carlet, T. Helleseth and N. Kaleyski, \emph{On the distance between APN functions}, IEEE Trans. Inform. Theory \textbf{66} (2020), 5742--5753. \href{https://doi.org/10.1109/TIT.2020.2983684}{doi:10.1109/TIT.2020.2983684}.
+\bibitem{mihaila} M. Mihaila and D. Thornburgh, \emph{On lower bounds for the distances between APN functions}, Cryptogr. Commun. \textbf{18} (2026), 2089--2121. \href{https://doi.org/10.1007/s12095-026-00908-9}{doi:10.1007/s12095-026-00908-9}.
+\bibitem{dobbertin} H. Dobbertin, \emph{Almost perfect nonlinear power functions on $GF(2^n)$: a new case for $n$ divisible by 5}, in Finite Fields and Applications, Springer, 2001, pp. 113--121.
+\bibitem{kolsch} L. K\"olsch, \emph{The Walsh spectrum of the Dobbertin APN function}, preprint, 13 November 2026, \href{https://arxiv.org/abs/2611.18907v1}{arXiv:2611.18907v1}.
+\bibitem{fsy} J. Fres\'an, C. Sabbah and J.-D. Yu, \emph{Hodge theory of Kloosterman connections}, \href{https://arxiv.org/abs/1810.06454v5}{arXiv:1810.06454v5}, especially Section 5.1.1.
+\bibitem{deligne} P. Deligne, \emph{La conjecture de Weil. II}, Publ. Math. IH\'ES \textbf{52} (1980), 137--252.
+\bibitem{ln} R. Lidl and H. Niederreiter, \emph{Finite Fields}, 2nd ed., Cambridge University Press, 1997, Theorem 5.41.
+\end{thebibliography}
+\end{document}

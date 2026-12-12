@@ -1,0 +1,38 @@
+PASS: rational endpoints of analytic bounds
+minorant coefficient minimum 681000000000000000000000000000000000000
+weight 999998
+5 upper bound rounded up in millionths 937866
+6 upper bound rounded up in millionths 964331
+7 upper bound rounded up in millionths 975141
+8 upper bound rounded up in millionths 957450
+9 upper bound rounded up in millionths 957506
+10 upper bound rounded up in millionths 964499
+11 upper bound rounded up in millionths 961997
+12 upper bound rounded up in millionths 960129
+exact minimum T(1,b) 18
+m 1 W histogram [(-8, 5), (-4, 5), (0, 6), (4, 10), (8, 5), (12, 1)] bound T/N -1/8 origin T [30]
+exact minimum T(1,b) 954
+m 2 W histogram [(-80, 1), (-64, 10), (-48, 132), (-32, 90), (-16, 230), (0, 61), (16, 260), (32, 80), (48, 145), (64, 15)] bound T/N -35/8192 origin T [1086, 990, 990]
+m 3 W histogram [(-320, 2098), (-256, 1040), (-192, 6105), (-64, 6060), (0, 2016), (64, 6063), (192, 6210), (256, 1040), (320, 2135), (576, 1)] bound T/N 18827/524288 origin T [32766]
+m 4 W histogram [(-4352, 1), (-2048, 2805), (-1792, 65880), (-1280, 131180), (-1024, 21760), (-768, 130920), (-256, 163181), (0, 16321), (256, 163304), (768, 130780), (1024, 21930), (1280, 131544), (1792, 66250), (2048, 2720)] bound T/N 6826773/268435456 origin T [1046526, 1049598, 1049598]
+6 delta 1 logB 1 cubes 10644 T lower 478980
+8 delta 131072 logB 1 cubes 349884 T lower 20993040
+8 delta 131072 logB 3 cubes 350224 T lower 42006480
+8 delta 131072 logB 5 cubes 348892 T lower 62940000
+8 delta 131072 logB 7 cubes 349236 T lower 83894160
+8 delta 131072 logB 9 cubes 351316 T lower 104973120
+8 delta 131072 logB 11 cubes 350264 T lower 125988960
+minorant exact root count 0 177/100 0
+minorant exact root count 177/100 2 0
+large q exact rational upper 461827563501428831578561/466933209365773025280000 approx 0.9890655756285164
+C/N rational lower 1428917/419430400
+5 poly 41 generator 2 upper ceil/1e6 937866
+6 poly 97 generator 2 upper ceil/1e6 964331
+7 poly 193 generator 2 upper ceil/1e6 975141
+8 poly 369 generator 2 upper ceil/1e6 957450
+9 poly 545 generator 2 upper ceil/1e6 957506
+10 poly 1153 generator 2 upper ceil/1e6 964499
+11 poly 2561 generator 2 upper ceil/1e6 961997
+12 poly 6465 generator 2 upper ceil/1e6 960129
+ALL INDEPENDENT CHECKS PASSED
+PASS: all finite certificates and rational endpoints

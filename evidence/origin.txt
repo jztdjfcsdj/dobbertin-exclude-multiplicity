@@ -1,0 +1,7 @@
+6 delta 1 logB 1 cubes 10644 T lower 478980
+8 delta 131072 logB 1 cubes 349884 T lower 20993040
+8 delta 131072 logB 3 cubes 350224 T lower 42006480
+8 delta 131072 logB 5 cubes 348892 T lower 62940000
+8 delta 131072 logB 7 cubes 349236 T lower 83894160
+8 delta 131072 logB 9 cubes 351316 T lower 104973120
+8 delta 131072 logB 11 cubes 350264 T lower 125988960
